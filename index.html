@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Survey & Sketsa Order - Berkah Logam</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary: #1e293b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #0f172a;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      margin-top: 8px;
+    }
+
+    /* Hasil Kesimpulan */
+    #resultSection {
+      display: none;
+    }
+
+    #captureArea {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .receipt-header span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .sketch-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .sketch-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .summary-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .summary-table td:first-child {
+      width: 38%;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-table td:last-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .payment-summary {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      font-size: 0.9rem;
+    }
+
+    .payment-row span:first-child {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .payment-row span:last-child {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .remaining-box {
+      margin-top: 8px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .remaining-box span:first-child {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .remaining-box span:last-child {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .note-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>BERKAH LOGAM</h1>
+    <p>Catatan Survey Ukuran & Sketsa Pesanan Konsumen</p>
+  </header>
+
+  <!-- FORM INPUT -->
+  <div class="card">
+    <div class="section-title">1. Data Konsumen</div>
+    <div class="form-group">
+      <label for="nama">Nama Konsumen</label>
+      <input type="text" id="nama" placeholder="Contoh: Pak Budi" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nohp">No. HP / WhatsApp</label>
+        <input type="tel" id="nohp" placeholder="Contoh: 08123456789" />
+      </div>
+      <div class="form-group">
+        <label for="tanggal">Tanggal Survey</label>
+        <input type="date" id="tanggal" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="lokasi">Lokasi / Alamat Pemasangan</label>
+      <input type="text" id="lokasi" placeholder="Contoh: Pisang Baru, Bumi Agung" />
+    </div>
+
+    <div class="section-title" style="margin-top: 18px;">2. Ukuran & Spesifikasi Pesanan</div>
+    <div class="form-group">
+      <label for="jenis">Jenis Pekerjaan / Produk</label>
+      <select id="jenis">
+        <option value="Pintu Tralis Besi">Pintu Tralis Besi</option>
+        <option value="Tralis Jendela">Tralis Jendela</option>
+        <option value="Pagar Besi">Pagar Besi</option>
+        <option value="Rolling Door">Rolling Door</option>
+        <option value="Kanopi Baja Ringan">Kanopi Baja Ringan</option>
+        <option value="Plavon PVC">Plavon PVC</option>
+        <option value="Stainless Steel">Stainless Steel</option>
+        <option value="Custom Las">Custom Las Lainnya</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="lebar">Lebar / Panjang (Meter)</label>
+        <input type="number" id="lebar" step="0.01" min="0.1" placeholder="Contoh: 1" />
+      </div>
+      <div class="form-group">
+        <label for="tinggi">Tinggi (Meter)</label>
+        <input type="number" id="tinggi" step="0.01" min="0.1" placeholder="Contoh: 2" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="model">Model yang Diinginkan</label>
+        <input type="text" id="model" placeholder="Contoh: Minimalis garis vertikal" />
+      </div>
+      <div class="form-group">
+        <label for="warna">Warna Cat / Finishing</label>
+        <input type="text" id="warna" placeholder="Contoh: Hitam Doff / Putih" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="catatan">Catatan Kemauan Konsumen</label>
+      <textarea id="catatan" placeholder="Contoh: Buka ke dalam, pakai kunci tambahan, besi hollow 4x4..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="harga">Estimasi Harga (Rp)</label>
+        <input type="text" id="harga" inputmode="numeric" placeholder="Contoh: 8.000.000" />
+      </div>
+      <div class="form-group">
+        <label for="dp">Uang DP / Uang Jadi (Rp)</label>
+        <input type="text" id="dp" inputmode="numeric" placeholder="Contoh: 1.000.000" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="generateOrder()">Generate Sketsa & Kesimpulan</button>
+  </div>
+
+  <!-- HASIL KESIMPULAN -->
+  <div id="resultSection">
+    <div id="captureArea">
+      <div class="receipt-header">
+        <div>
+          <h2>BERKAH LOGAM</h2>
+          <span>Ringkasan Survey & Sketsa Order</span>
+        </div>
+        <div style="text-align: right;">
+          <span id="outTanggal">-</span>
+        </div>
+      </div>
+
+      <!-- SKETSA SVG -->
+      <div class="sketch-box">
+        <div class="sketch-label" id="sketchTitle">Sketsa Bidang Kerja</div>
+        <svg id="sketchSvg" viewBox="0 0 360 280" width="360" height="280"></svg>
+      </div>
+
+      <!-- DETAIL DATA -->
+      <table class="summary-table">
+        <tr>
+          <td>Nama Konsumen</td>
+          <td id="outNama">-</td>
+        </tr>
+        <tr>
+          <td>No. HP / WA</td>
+          <td id="outNohp">-</td>
+        </tr>
+        <tr>
+          <td>Lokasi</td>
+          <td id="outLokasi">-</td>
+        </tr>
+        <tr>
+          <td>Jenis Produk</td>
+          <td id="outJenis">-</td>
+        </tr>
+        <tr>
+          <td>Ukuran (L × T)</td>
+          <td id="outUkuran">-</td>
+        </tr>
+        <tr>
+          <td>Model</td>
+          <td id="outModel">-</td>
+        </tr>
+        <tr>
+          <td>Warna</td>
+          <td id="outWarna">-</td>
+        </tr>
+      </table>
+
+      <div class="note-box">
+        <strong>Catatan Konsumen:</strong><br />
+        <span id="outCatatan">-</span>
+      </div>
+
+      <div class="payment-summary">
+        <div class="payment-row">
+          <span>Estimasi Harga</span>
+          <span id="outHarga">Rp 0</span>
+        </div>
+        <div class="payment-row">
+          <span>Uang DP / Uang Jadi</span>
+          <span id="outDp">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="remaining-box">
+        <span>TOTAL KEKURANGAN</span>
+        <span id="outKekurangan">Rp 0</span>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <button class="btn btn-secondary" onclick="downloadImage()">Simpan Gambar (PNG)</button>
+      <button class="btn btn-wa" onclick="sendWhatsApp()">Kirim ke WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Set tanggal hari ini secara otomatis
+  document.getElementById('tanggal').valueAsDate = new Date();
+
+  // Format titik ribuan otomatis untuk input nominal rupiah
+  function attachThousandSeparator(inputEl) {
+    inputEl.addEventListener('input', function () {
+      const angkaBersih = this.value.replace(/\D/g, '');
+      if (!angkaBersih) {
+        this.value = '';
+        return;
+      }
+      this.value = Number(angkaBersih).toLocaleString('id-ID');
+    });
+  }
+
+  const hargaInput = document.getElementById('harga');
+  const dpInput = document.getElementById('dp');
+  attachThousandSeparator(hargaInput);
+  attachThousandSeparator(dpInput);
+
+  function parseRupiah(nilaiInput) {
+    const angkaBersih = String(nilaiInput || '').replace(/\D/g, '');
+    return angkaBersih ? Number(angkaBersih) : 0;
+  }
+
+  function formatRupiah(angka) {
+    return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+  }
+
+  function formatTanggalIndo(dateStr) {
+    if (!dateStr) return '-';
+    const parts = dateStr.split('-');
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+
+  function generateOrder() {
+    const nama = document.getElementById('nama').value.trim() || '-';
+    const nohp = document.getElementById('nohp').value.trim() || '-';
+    const tanggal = document.getElementById('tanggal').value;
+    const lokasi = document.getElementById('lokasi').value.trim() || '-';
+    const jenis = document.getElementById('jenis').value;
+    const lebar = parseFloat(document.getElementById('lebar').value);
+    const tinggi = parseFloat(document.getElementById('tinggi').value);
+    const model = document.getElementById('model').value.trim() || '-';
+    const warna = document.getElementById('warna').value.trim() || '-';
+    const catatan = document.getElementById('catatan').value.trim() || 'Tidak ada catatan khusus';
+
+    const hargaAngka = parseRupiah(hargaInput.value);
+    const dpAngka = parseRupiah(dpInput.value);
+    const kekuranganAngka = Math.max(0, hargaAngka - dpAngka);
+
+    if (!lebar || !tinggi || lebar <= 0 || tinggi <= 0) {
+      alert('Masukkan ukuran Lebar dan Tinggi terlebih dahulu ya!');
+      return;
+    }
+
+    // Isi data ke tabel kesimpulan
+    document.getElementById('outTanggal').textContent = formatTanggalIndo(tanggal);
+    document.getElementById('outNama').textContent = nama;
+    document.getElementById('outNohp').textContent = nohp;
+    document.getElementById('outLokasi').textContent = lokasi;
+    document.getElementById('outJenis').textContent = jenis;
+    const luas = (lebar * tinggi).toFixed(2);
+    document.getElementById('outUkuran').textContent = `Lebar ${lebar} m × Tinggi ${tinggi} m (${luas} m²)`;
+    document.getElementById('outModel').textContent = model;
+    document.getElementById('outWarna').textContent = warna;
+    document.getElementById('outCatatan').textContent = catatan;
+
+    document.getElementById('outHarga').textContent = formatRupiah(hargaAngka);
+    document.getElementById('outDp').textContent = formatRupiah(dpAngka);
+    document.getElementById('outKekurangan').textContent = formatRupiah(kekuranganAngka);
+
+    document.getElementById('sketchTitle').textContent = `Sketsa ${jenis}`;
+
+    // Gambar sketsa SVG proporsional
+    drawSketch(lebar, tinggi, jenis);
+
+    // Tampilkan area hasil
+    const resultSec = document.getElementById('resultSection');
+    resultSec.style.display = 'block';
+    resultSec.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function drawSketch(lebar, tinggi, jenis) {
+    const svg = document.getElementById('sketchSvg');
+    svg.innerHTML = '';
+
+    // Area maksimal gambar di dalam viewBox 360x280
+    const maxW = 190;
+    const maxH = 180;
+    const ratio = lebar / tinggi;
+
+    let drawW, drawH;
+    if (ratio >= maxW / maxH) {
+      drawW = maxW;
+      drawH = Math.max(40, maxW / ratio);
+    } else {
+      drawH = maxH;
+      drawW = Math.max(40, maxH * ratio);
+    }
+
+    const startX = (360 - drawW) / 2 - 15;
+    const startY = (280 - drawH) / 2 - 10;
+
+    // Definisi panah
+    const defs = `
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+        </marker>
+      </defs>
+    `;
+
+    // Bingkai utama pintu/bidang
+    let innerPattern = '';
+    const cols = Math.max(2, Math.min(8, Math.round(lebar * 3)));
+    for (let i = 1; i < cols; i++) {
+      const xPos = startX + (drawW / cols) * i;
+      innerPattern += `<line x1="${xPos}" y1="${startY}" x2="${xPos}" y2="${startY + drawH}" stroke="#94a3b8" stroke-width="1.5" />`;
+    }
+
+    // Garis tengah horizontal untuk aksen pintu/pagar
+    innerPattern += `<line x1="${startX}" y1="${startY + drawH / 2}" x2="${startX + drawW}" y2="${startY + drawH / 2}" stroke="#64748b" stroke-width="2" />`;
+
+    // Simbol gagang pintu jika jenis mengandung kata Pintu
+    let handle = '';
+    if (jenis.toLowerCase().includes('pintu')) {
+      handle = `<circle cx="${startX + drawW - 12}" cy="${startY + drawH / 2}" r="4" fill="#d97706" />`;
+    }
+
+    // Garis dimensi Lebar (di bawah kotak)
+    const dimY = startY + drawH + 22;
+    const widthDim = `
+      <line x1="${startX}" y1="${startY + drawH + 5}" x2="${startX}" y2="${dimY + 5}" stroke="#94a3b8" stroke-dasharray="3,3" />
+      <line x1="${startX + drawW}" y1="${startY + drawH + 5}" x2="${startX + drawW}" y2="${dimY + 5}" stroke="#94a3b8" stroke-dasharray="3,3" />
+      <line x1="${startX + 4}" y1="${dimY}" x2="${startX + drawW - 4}" y2="${dimY}" stroke="#d97706" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+      <text x="${startX + drawW / 2}" y="${dimY + 18}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Lebar: ${lebar} m</text>
+    `;
+
+    // Garis dimensi Tinggi (di kanan kotak)
+    const dimX = startX + drawW + 22;
+    const heightDim = `
+      <line x1="${startX + drawW + 5}" y1="${startY}" x2="${dimX + 5}" y2="${startY}" stroke="#94a3b8" stroke-dasharray="3,3" />
+      <line x1="${startX + drawW + 5}" y1="${startY + drawH}" x2="${dimX + 5}" y2="${startY + drawH}" stroke="#94a3b8" stroke-dasharray="3,3" />
+      <line x1="${dimX}" y1="${startY + 4}" x2="${dimX}" y2="${startY + drawH - 4}" stroke="#d97706" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+      <text x="${dimX + 10}" y="${startY + drawH / 2 + 4}" text-anchor="start" font-size="13" font-weight="bold" fill="#0f172a">Tinggi: ${tinggi} m</text>
+    `;
+
+    svg.innerHTML = `
+      ${defs}
+      <rect x="${startX}" y="${startY}" width="${drawW}" height="${drawH}" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" rx="2" />
+      ${innerPattern}
+      ${handle}
+      ${widthDim}
+      ${heightDim}
+    `;
+  }
+
+  function downloadImage() {
+    const area = document.getElementById('captureArea');
+    const nama = document.getElementById('nama').value.trim() || 'Konsumen';
+    html2canvas(area, { scale: 2 }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `Order-Berkah-Logam-${nama.replace(/\s+/g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
+
+  function sendWhatsApp() {
+    const nama = document.getElementById('outNama').textContent;
+    const nohp = document.getElementById('outNohp').textContent;
+    const lokasi = document.getElementById('outLokasi').textContent;
+    const jenis = document.getElementById('outJenis').textContent;
+    const ukuran = document.getElementById('outUkuran').textContent;
+    const model = document.getElementById('outModel').textContent;
+    const warna = document.getElementById('outWarna').textContent;
+    const catatan = document.getElementById('outCatatan').textContent;
+    const harga = document.getElementById('outHarga').textContent;
+    const dp = document.getElementById('outDp').textContent;
+    const kekurangan = document.getElementById('outKekurangan').textContent;
+
+    const pesan = `*CATATAN ORDER - BERKAH LOGAM*%0A` +
+      `--------------------------%0A` +
+      `*Nama:* ${nama}%0A` +
+      `*No. HP:* ${nohp}%0A` +
+      `*Lokasi:* ${lokasi}%0A` +
+      `*Produk:* ${jenis}%0A` +
+      `*Ukuran:* ${ukuran}%0A` +
+      `*Model:* ${model}%0A` +
+      `*Warna:* ${warna}%0A` +
+      `*Catatan:* ${catatan}%0A` +
+      `*Estimasi Harga:* ${harga}%0A` +
+      `*Uang DP / Uang Jadi:* ${dp}%0A` +
+      `*Total Kekurangan:* ${kekurangan}%0A` +
+      `--------------------------%0A` +
+      `_Terima kasih telah mempercayakan pesanan Anda kepada Berkah Logam._`;
+
+    window.open(`https://wa.me/?text=${pesan}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
